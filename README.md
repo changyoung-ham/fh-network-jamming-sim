@@ -310,4 +310,4 @@ am studying from:
 
 ## Author
 
-Chang Young Ham, preparing for graduate study in ECE (Fall 2027).
+Chang Young Ham
