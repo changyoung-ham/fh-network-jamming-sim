@@ -70,7 +70,7 @@ increase of N_CH (S2 note, Section 7).
 | Stage | Content | Main check | Status |
 |------:|---------|------------|--------|
 | S0 | BPSK over AWGN, Monte Carlo BER | z-score of each point against Q(√(2Eb/N0)) | done |
-| S1 | FH + partial-band jammer, BER vs J/S, jamming margin | Monte Carlo vs closed form at 44 points; optimiser vs 0.709 / 0.083 | done |
+| S1 | FH + partial-band jammer, BER vs J/S, jamming margin | Monte Carlo vs closed form at 44 points; optimizer vs 0.709 / 0.083 | done |
 | S2 | N-node graph, per-link outage → λ₂ vs ρ and vs J/S | λ₂ > 0 vs BFS connectivity; closed-form threshold | done |
 | S3a | Energy test on known pilots per hop, k-of-M window; hops needed vs ρ | Monte Carlo vs chi-square and binomial; strong-jammer limit | done |
 | S3b | Jamming vs a fade vs a hop collision with small classifiers | energy-only classifier vs the best accuracy from energy; chi-square ROC bound | exploratory |
@@ -82,7 +82,7 @@ src/        simulation scripts, one per stage
 theory/     derivation notes (LaTeX + PDF), one per stage
 figures/    generated figures (committed so results are viewable without running)
 results/    numeric results (CSV, TXT)
-warmup/     first NumPy/FFT exercise, written before S0
+warmup/     FFT warm-up script, not used by the stages
 environment.yml
 ```
 
@@ -101,9 +101,9 @@ python src/s3b_cause_classification.py
 ```
 
 Run times on a laptop: S0 ~10 s, S1 ~1 min, S2 under 1 min, S3a ~1–2 min,
-S3b ~1 min. All scripts use a fixed random seed, so the figures in `figures/`
-and the numbers in `results/` are reproduced exactly; the S3b classifier
-accuracies can differ in the third decimal between platforms. Each script
+S3b ~1 min. All scripts use a fixed random seed. The numbers quoted on this page
+are reproduced on rerun; the last digits in the CSV files and the third
+decimal of the S3b accuracies can differ between library versions. Each script
 prints `PASS` or `FAIL` for its verification checks.
 
 ## S0 result
@@ -146,7 +146,7 @@ The main figure and table are at the top of this page.
 
 Because the jammer is far away, every receiver sees the same J and a link is up
 exactly when it is shorter than a link range r(J/S, ρ); the link graph is a
-random geometric graph [4]. The jammer's best ρ is the one that minimises that
+random geometric graph [4]. The jammer's best ρ is the one that minimizes that
 range. It is ρ ≈ 8.55 × BER_out ≈ 0.009, the same for every N and placement.
 This is the S1 formula ρ\* = 0.709/(Eb/N_J) evaluated at the outage point
 (Eb/N_J = 19.2 dB). It is just below 1/N_CH = 0.01, the smallest fraction a
@@ -181,7 +181,7 @@ false-alarm probability 10⁻³.
   for 8 / 16 / 32).
 - The count detector is not optimal when ρ < 1 (S3a note, Section 3); a better
   detector may need fewer hops. Counts are in hops;
-  converting them to seconds needs a hop rate, which is not modelled.
+  converting them to seconds needs a hop rate, which is not modeled.
 
 The per-hop ROC, with Monte Carlo points, is in `figures/s3a_roc_per_hop.png`.
 
@@ -213,7 +213,7 @@ Accuracy over four classes (chance 0.25).
   based on the energy alone can exceed 0.75 here. The best possible accuracy,
   computed from the four energy densities, is shown in brackets; the
   energy-only classifier comes within 0.01 of it.
-- A fade leaves the pilot pattern in the residual and is recognised almost
+- A fade leaves the pilot pattern in the residual and is recognized almost
   always. The remaining errors are between jamming and a collision, which differ
   only in the shape of 16 samples: at 0 dB the three-feature classifier labels
   42 % of jammed hops as collisions, and the MLP 39 %.
@@ -236,7 +236,7 @@ The two shape features per hop are shown in `figures/s3b_feature_scatter.png`.
 | Parameter | Value | Reason |
 |---|---|---|
 | Thermal Eb/N0 (S1) | 10 dB | thermal-only BER 3.9×10⁻⁶ ≪ 10⁻³, so every outage is caused by the jammer |
-| N_CH | 100 | processing gain of 20 dB; also sets the smallest realisable ρ = 0.01 |
+| N_CH | 100 | processing gain of 20 dB; also sets the smallest realizable ρ = 0.01 |
 | Outage BER | 10⁻³ | assumed. Thresholds shift by 10 dB per decade of this value; the spacing between N = 10/20/30 does not depend on it |
 | Implementation loss | 2 dB | assumed; shifts all jamming margins equally |
 | Eb/N0 at 100 m (S2) | 27 dB | gives an unjammed link range of 1.02 km ≈ L: a dense but not complete unjammed network |
@@ -269,9 +269,9 @@ The two shape features per hop are shown in `figures/s3b_feature_scatter.png`.
 - Nodes are static; no mobility, no re-routing, no channel re-allocation.
 - Each node is assumed to observe the full link graph.
 - Links do not interfere with one another: hop collisions between node pairs,
-  adjacent-channel leakage and medium access are not modelled.
+  adjacent-channel leakage and medium access are not modeled.
 - The link ranges in the main table belong to a finite square with 10–30 nodes,
-  where nodes near the edge have fewer neighbours; they should not be
+  where nodes near the edge have fewer neighbors; they should not be
   extrapolated to much larger networks.
 - Link outage is a hard BER threshold; no coding or interleaving. The
   network-worst ρ and the absolute thresholds depend on this choice.
