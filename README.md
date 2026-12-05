@@ -285,6 +285,19 @@ The two shape features per hop are shown in `figures/s3b_feature_scatter.png`.
 - Channel re-allocation after the jammed band is detected, and how much of λ₂
   it recovers, with the S3a detection delay as a parameter.
 
+## Changes since the first version
+
+The first version of S1 and S2 (16 September) used grids that were too coarse,
+and I corrected both stages on 20 September.
+
+| | first version | current | what changed |
+|---|---|---|---|
+| J/S\* for N = 10 / 20 / 30 | −10 / −8 / −6 dB | −11.8 / −9.4 / −7.9 dB | J/S step 2 dB → 1 dB with interpolation |
+| Jamming margin at the worst-case ρ | −0.95 dB | −1.54 dB | ρ grid starting at 0.02 → continuous search |
+| Unjammed λ₂ | 9.2 / 17.1 / 25.3 | 8.89 / 16.78 / 24.86 | 30 placements → 500 |
+
+The first numbers all made the network look more robust than the model says.
+
 ## How this was built
 
 I wrote the code and the notes with the help of an AI assistant, and I am using
