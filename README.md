@@ -100,8 +100,8 @@ python src/s3a_jammer_detection.py
 python src/s3b_cause_classification.py
 ```
 
-Run times on a laptop: S0 ~10 s, S1 ~1 min, S2 under 1 min, S3a ~1–2 min,
-S3b ~1 min. All scripts use a fixed random seed. The numbers quoted on this page
+Run times on my laptop: S0 and S1 under 10 s, S2 about 30 s, S3a about 2 min,
+S3b about 1.5 min. All scripts use a fixed random seed. The numbers quoted on this page
 are reproduced on rerun; the last digits in the CSV files and the third
 decimal of the S3b accuracies can differ between library versions. Each script
 prints `PASS` or `FAIL` for its verification checks.
