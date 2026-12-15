@@ -74,6 +74,7 @@ increase of N_CH (S2 note, Section 7).
 | S2 | N-node graph, per-link outage → λ₂ vs ρ and vs J/S | λ₂ > 0 vs BFS connectivity; closed-form threshold | done |
 | S3a | Energy test on known pilots per hop, k-of-M window; hops needed vs ρ | Monte Carlo vs chi-square and binomial; strong-jammer limit | done |
 | S3b | Jamming vs a fade vs a hop collision with small classifiers | energy-only classifier vs the best accuracy from energy; chi-square ROC bound | exploratory |
+| S3c | S3b classifiers on disturbances absent from training (tone, pulsed noise, ramp fade) | generator energy vs closed form | started: generators only |
 
 ## Repository layout
 
@@ -276,10 +277,11 @@ The two shape features per hop are shown in `figures/s3b_feature_scatter.png`.
 - Link outage is a hard BER threshold; no coding or interleaving. The
   network-worst ρ and the absolute thresholds depend on this choice.
 
-## Possible extensions (not started)
+## Possible extensions
 
 - A jammer type or a fade profile that is absent from training, to see whether
-  and how the S3b classifiers fail on it.
+  and how the S3b classifiers fail on it. Started as S3c
+  (`src/s3c_unseen_disturbances.py`); no results yet.
 - A receiver that tracks the channel gain from the pilots, which removes the
   fade signature S3b relies on.
 - Channel re-allocation after the jammed band is detected, and how much of λ₂
